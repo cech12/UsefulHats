@@ -4,6 +4,7 @@ import de.cech12.usefulhats.gametest.Config;
 import de.cech12.usefulhats.gametest.Hats;
 import de.cech12.usefulhats.gametest.KnownIssues;
 import de.cech12.usefulhats.gametest.Platforms;
+import de.cech12.usefulhats.gametest.Night;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
 import net.minecraft.core.BlockPos;
@@ -40,7 +41,7 @@ public final class EffectTests {
         tests.add("effect/postman_hat_hunger_can_be_disabled", EffectTests::postmanHatHungerCanBeDisabled);
         tests.add("effect/aquanaut_helmet", EffectTests::aquanautHelmet);
         tests.add("effect/aquanaut_helmet_time", EffectTests::aquanautHelmetTime);
-        tests.add("effect/mining_hat_in_the_dark", EffectTests::miningHatInTheDark);
+        tests.add("effect/mining_hat_in_the_dark", helper -> Night.run(helper, () -> miningHatInTheDark(helper)));
         tests.add("effect/mining_hat_in_the_light", EffectTests::miningHatInTheLight);
         tests.add("effect/wing_helmet", EffectTests::wingHelmet);
         tests.add("effect/wing_helmet_not_while_flying", EffectTests::wingHelmetNotWhileFlying);
