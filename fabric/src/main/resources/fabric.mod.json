@@ -40,6 +40,6 @@
   },
   "suggests": {
     "modmenu": ">=${mod_menu_version}",
-    "trinkets": ">=${trinkets_version}"
+    "trinkets_updated": ">=${trinkets_version}"
   }
 }
