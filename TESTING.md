@@ -132,11 +132,11 @@ are affected by a known issue (see below).
 |---|---|
 | Helmets without protection, putting on by right click, piglins like the mining hat | `item/are_registered`, `item/are_put_on_by_right_click` |
 | Recipes, unlocking them, coloring | `item/are_crafted`, `item/recipes_are_unlocked`, `item/can_be_dyed` |
-| Repair items | `item/can_be_repaired` (KI-1) |
+| Repair items | `item/can_be_repaired` |
 | Possible enchantments | `item/enchantments` |
 | Creative tab, names in every shipped language, models and textures | `item/creative_tab`, `item/names_are_translated`, `item/models_and_textures_exist` |
 | Tooltips with config values and enchantment | `tooltip/default`, `tooltip/efficiency`, `tooltip/config`, `item/roman_numbers` |
-| Durability, breaking, unbreakable hats, disabled damage, creative mode | `durability/is_configurable` (KI-6), `durability/hat_breaks`, `durability/unbreakable`, `durability/damage_can_be_disabled`, `durability/creative_mode` |
+| Durability, breaking, unbreakable hats, disabled damage, creative mode | `durability/is_configurable`, `durability/hat_breaks`, `durability/unbreakable`, `durability/damage_can_be_disabled`, `durability/creative_mode` |
 | The stocking cap is damaged by chance | `durability/stocking_cap` |
 | Only worn hats work, potions have priority, mobs can wear hats | `effect/only_worn_hats_work`, `effect/potions_have_priority`, `effect/mobs_can_wear_hats` |
 | Hat slot of Trinkets, also together with a hat on the head | `accessory/slot_accepts_all_hats`, `accessory/hat_works`, `accessory/two_hats`, `accessory/same_hat_twice` |
@@ -145,7 +145,7 @@ are affected by a known issue (see below).
 
 | Feature | Test(s) |
 |---|---|
-| Aquanaut helmet | `effect/aquanaut_helmet`, `effect/aquanaut_helmet_time` (KI-7) |
+| Aquanaut helmet | `effect/aquanaut_helmet`, `effect/aquanaut_helmet_time` |
 | Bunny ears: jumping | `effect/bunny_ears`, `effect/bunny_ears_jump_boost_can_be_disabled` |
 | Bunny ears: eating | `food/bunny_ears_eat_faster`, `food/bunny_ears_eat_boost_can_be_disabled`, `food/bunny_ears_other_items` |
 | Mining hat: night vision | `effect/mining_hat_in_the_dark`, `effect/mining_hat_in_the_light` |
@@ -153,7 +153,7 @@ are affected by a known issue (see below).
 | Postman hat | `effect/postman_hat`, `effect/postman_hat_hunger_can_be_disabled` |
 | Shulker helmet | `effect/shulker_helmet` |
 | Wing helmet: slow falling | `effect/wing_helmet`, `effect/wing_helmet_not_while_flying` |
-| Wing helmet: is afraid of monsters | `effect/wing_helmet_is_scared`, `effect/wing_helmet_flies_away` (KI-2) |
+| Wing helmet: is afraid of monsters | `effect/wing_helmet_is_scared`, `effect/wing_helmet_flies_away` |
 
 ### Tools
 
@@ -166,20 +166,20 @@ are affected by a known issue (see below).
 
 | Feature | Test(s) |
 |---|---|
-| Luck, Bad Luck after killing and fishing | `lucky_hat/gives_luck`, `lucky_hat/bad_luck_after_killing`, `lucky_hat/bad_luck_after_shooting` (KI-3), `lucky_hat/bad_luck_after_fishing`, `lucky_hat/bad_luck_can_be_disabled`, `lucky_hat/potions` |
+| Luck, Bad Luck after killing and fishing | `lucky_hat/gives_luck`, `lucky_hat/bad_luck_after_killing`, `lucky_hat/bad_luck_after_shooting`, `lucky_hat/bad_luck_after_fishing`, `lucky_hat/bad_luck_can_be_disabled`, `lucky_hat/potions` |
 | Storing the position | `ender_helmet/stores_the_position`, `ender_helmet/position_is_saved` |
-| Teleporting | `ender_helmet/teleports`, `ender_helmet/other_hand` (KI-8), `ender_helmet/creative_mode`, `ender_helmet/without_position`, `ender_helmet/other_items` |
+| Teleporting | `ender_helmet/teleports`, `ender_helmet/other_hand`, `ender_helmet/creative_mode`, `ender_helmet/without_position`, `ender_helmet/other_items` |
 | Impossible positions, other dimensions | `ender_helmet/obstructed_position`, `ender_helmet/other_dimension`, `ender_helmet/other_dimension_can_be_disabled`, `ender_helmet/unknown_dimension` |
 | Mobs do not attack the owner of a halo, except bosses and in the Nether | `halo/mobs_do_not_attack`, `halo/mobs_forget_their_target`, `halo/bosses_attack`, `halo/nether`, `halo/zombified_piglins` |
-| A halo in the hand has no effect | `halo/in_the_hand` (KI-4) |
-| Damage of the halo | `halo/is_damaged`, `halo/is_damaged_after_respawn` (KI-5) |
+| A halo in the hand has no effect | `halo/in_the_hand` |
+| Damage of the halo | `halo/is_damaged`, `halo/is_damaged_after_respawn` |
 
 ### Config
 
 | Feature | Test(s) |
 |---|---|
-| Config defaults, also while the config is not loaded (Forge, NeoForge), and ranges | `config/default_values` (KI-6, KI-7), `config/default_values_while_not_loaded` (KI-7), `config/values_are_limited` (KI-7) |
-| Every option changes exactly one value | `config/every_option_is_used` (KI-7) |
+| Config defaults, also while the config is not loaded (Forge, NeoForge), and ranges | `config/default_values`, `config/default_values_while_not_loaded`, `config/values_are_limited` |
+| Every option changes exactly one value | `config/every_option_is_used` |
 | The config screen tooltips (Fabric) show the real defaults and ranges | `config/tooltips_show_defaults_and_ranges` |
 
 On Forge and NeoForge the config system corrects values outside the range when it loads the file. The adapters apply the
@@ -195,18 +195,7 @@ same correction, so there the tests check the range of the config definition, no
 
 ## Known issues
 
-These bugs were found by the tests and are not fixed yet. Their tests are marked with `KnownIssues`.
-
-| Id | Loader | Bug | Cause |
-|---|---|---|---|
-| KI-1 | all | The mining hat cannot be repaired with gold ingots | The code uses the tag `repairs_mining_hat`, the file is called `repairs_mining_helmet.json` |
-| KI-2 | all | A scared wing helmet stops flying after at most one second instead of ten | The damage of every second changes the item, so `onUnequippedHatItem` removes the effect |
-| KI-3 | Forge | The lucky hat ignores mobs that are killed by arrows and other projectiles | `ModItems#onLivingDropsEvent` uses `getDirectEntity` instead of `getEntity` |
-| KI-4 | Fabric | Hats react to being taken into the hand (e.g. mobs forget their target when the player holds a halo) | `LivingEntityMixin#equipmentHasChangedProxy` does not check the slot |
-| KI-5 | all | After a respawn the halo is not damaged until the player has lived as long as before. The map of the entities is also never cleared | `HaloItem` stores the last damage by entity, a respawned player has the same id but starts with `tickCount` 0 |
-| KI-6 | Forge, NeoForge | The default durability of the straw hat is 600 instead of 300 | The config definition uses `STOCKING_CAP_DURABILITY_DEFAULT` |
-| KI-7 | Forge | The aquanaut helmet with Efficiency IV or V only works as long as with Efficiency III, both options are ignored | `getAquanautHelmetEffectTimeWithEfficiency` uses option 3 three times |
-| KI-8 | Forge, NeoForge | Teleporting with the ender helmet also uses the item in the other hand | The canceled `RightClickItem` event has the result `PASS`, `setCancellationResult` is missing |
+None. Bugs that are found by a test and not fixed yet are listed here, and their tests are marked with `KnownIssues`.
 
 ## Code coverage
 
@@ -215,9 +204,9 @@ Every `runGameTestServer` run measures the coverage of the mod classes with JaCo
 
 | Loader | Lines | Instructions | Branches |
 |---|---|---|---|
-| Fabric | 97.7% | 98.0% | 84.3% |
-| Forge | 98.0% | 97.9% | 85.1% |
-| NeoForge | 97.9% | 97.8% | 82.9% |
+| Fabric | 97.8% | 97.8% | 84.2% |
+| Forge | 98.1% | 97.8% | 84.9% |
+| NeoForge | 97.9% | 97.6% | 82.7% |
 
 Not measured: the client and integration classes (`client`, `compat`, although Trinkets is tested) and mixins. The rest are
 mainly implicit constructors, the production environment, client side branches and the unused `isLightEnabled`.

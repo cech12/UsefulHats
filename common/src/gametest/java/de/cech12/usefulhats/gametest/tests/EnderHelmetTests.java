@@ -3,8 +3,6 @@ package de.cech12.usefulhats.gametest.tests;
 import de.cech12.usefulhats.Constants;
 import de.cech12.usefulhats.gametest.Config;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
 import de.cech12.usefulhats.item.EnderHelmetItem;
@@ -25,7 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.List;
-import java.util.Set;
 
 /**
  * Ender helmet: ender pearls teleport to a stored position.
@@ -112,8 +109,8 @@ public final class EnderHelmetTests {
         var player = player(helper, GameType.SURVIVAL, helmet(helper));
         var result = TestUtils.use(helper, player);
         helper.assertTrue(isAtTarget(helper, player), "the player was not teleported");
-        KnownIssues.run(helper, "KI-8: teleporting with the ender helmet also uses the item in the other hand", Set.of(Platforms.FORGE, Platforms.NEOFORGE), () ->
-                helper.assertTrue(result.consumesAction(), "result of using the ender pearl is " + result));
+        helper.assertTrue(result.consumesAction(), "result of using the ender pearl is " + result);
+        helper.succeed();
     }
 
     public static void creativeMode(GameTestHelper helper) {

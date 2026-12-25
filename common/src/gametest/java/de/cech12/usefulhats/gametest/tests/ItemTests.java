@@ -4,8 +4,6 @@ import de.cech12.usefulhats.Constants;
 import de.cech12.usefulhats.UsefulHatsUtils;
 import de.cech12.usefulhats.gametest.GameTestPlatform;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.Resources;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
@@ -172,7 +170,8 @@ public final class ItemTests {
         materials.put(Hats.STRAW_HAT, List.of(Items.WHEAT));
         materials.put(Hats.WING_HELMET, List.of(Items.FEATHER, Items.PHANTOM_MEMBRANE));
         materials.forEach((name, items) -> assertRepairedBy(helper, name, items));
-        KnownIssues.run(helper, "KI-1: the mining hat cannot be repaired", Platforms.ALL, () -> assertRepairedBy(helper, Hats.MINING_HAT, List.of(Items.GOLD_INGOT)));
+        assertRepairedBy(helper, Hats.MINING_HAT, List.of(Items.GOLD_INGOT));
+        helper.succeed();
     }
 
     private static void assertRepairedBy(GameTestHelper helper, String name, List<Item> items) {

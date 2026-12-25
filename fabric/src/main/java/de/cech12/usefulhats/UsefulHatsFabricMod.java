@@ -5,6 +5,8 @@ import de.cech12.usefulhats.init.ModCreativeTabs;
 import de.cech12.usefulhats.init.ModItems;
 import de.cech12.usefulhats.platform.Services;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.minecraft.world.entity.EquipmentSlot;
 
 public class UsefulHatsFabricMod implements ModInitializer {
 
@@ -13,6 +15,12 @@ public class UsefulHatsFabricMod implements ModInitializer {
         CommonLoader.init();
         ModItems.init();
         ModCreativeTabs.init();
+
+        ServerEntityEvents.EQUIPMENT_CHANGE.register((entity, slot, from, to) -> {
+            if (slot == EquipmentSlot.HEAD) {
+                UsefulHatsEventUtils.onHeadEquipmentChange(entity, from, to);
+            }
+        });
 
         if (Services.PLATFORM.isModLoaded(TrinketsCompat.MOD_ID)) {
             TrinketsCompat.register();

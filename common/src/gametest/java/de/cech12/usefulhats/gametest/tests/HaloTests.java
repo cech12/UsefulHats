@@ -2,8 +2,6 @@ package de.cech12.usefulhats.gametest.tests;
 
 import de.cech12.usefulhats.gametest.Config;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -21,7 +19,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
-import java.util.Set;
 
 /**
  * Halo: mobs do not attack its owner, except bosses and in the Nether.
@@ -96,15 +93,14 @@ public final class HaloTests {
 
     /** A halo in the hand must not have an effect. */
     public static void inTheHand(GameTestHelper helper) {
-        KnownIssues.run(helper, "KI-4: hats react to being taken into the hand", Set.of(Platforms.FABRIC), () -> {
-            var player = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
-            Hats.tick(player, 1);
-            Mob zombie = zombie(helper);
-            zombie.setTarget(player);
-            player.setItemSlot(EquipmentSlot.MAINHAND, Hats.stack(Hats.HALO));
-            Hats.tick(player, 1);
-            TestUtils.assertEquals(helper, zombie.getTarget(), player, "target after taking the halo into the hand");
-        });
+        var player = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
+        Hats.tick(player, 1);
+        Mob zombie = zombie(helper);
+        zombie.setTarget(player);
+        player.setItemSlot(EquipmentSlot.MAINHAND, Hats.stack(Hats.HALO));
+        Hats.tick(player, 1);
+        TestUtils.assertEquals(helper, zombie.getTarget(), player, "target after taking the halo into the hand");
+        helper.succeed();
     }
 
     /** At most one damage per second, no matter how many mobs want to attack. */
@@ -135,15 +131,14 @@ public final class HaloTests {
         var player = Hats.wearing(helper, Hats.stack(Hats.HALO));
         player.tickCount = 5000;
         zombie.setTarget(player);
-        KnownIssues.run(helper, "KI-5: the halo is not damaged for a long time after a respawn", Platforms.ALL, () -> {
-            ItemStack hat = Hats.stack(Hats.HALO);
-            ServerPlayer respawned = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
-            respawned.setId(player.getId());
-            respawned.setItemSlot(EquipmentSlot.HEAD, hat);
-            Hats.tick(respawned, 100);
-            zombie.setTarget(respawned);
-            Hats.assertDamage(helper, hat, 1, "after a respawn");
-        });
+        ItemStack hat = Hats.stack(Hats.HALO);
+        ServerPlayer respawned = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
+        respawned.setId(player.getId());
+        respawned.setItemSlot(EquipmentSlot.HEAD, hat);
+        Hats.tick(respawned, 100);
+        zombie.setTarget(respawned);
+        Hats.assertDamage(helper, hat, 1, "after a respawn");
+        helper.succeed();
     }
 
     /** @return player with a halo high above the ground of the Nether */
