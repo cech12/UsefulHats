@@ -2,8 +2,6 @@ package de.cech12.usefulhats.gametest.tests;
 
 import de.cech12.usefulhats.gametest.Config;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.Night;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
@@ -23,7 +21,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.Map;
-import java.util.Set;
 
 /**
  * Hats that give effects while they are worn: aquanaut helmet, bunny ears, mining hat, postman hat, shulker helmet and
@@ -48,6 +45,7 @@ public final class EffectTests {
         tests.add("effect/wing_helmet_is_scared", EffectTests::wingHelmetIsScared);
         tests.add("effect/wing_helmet_flies_away", EffectTests::wingHelmetFliesAway);
         tests.add("effect/only_worn_hats_work", EffectTests::onlyWornHatsWork);
+        tests.add("effect/swapped_hat", EffectTests::swappedHat);
         tests.add("effect/potions_have_priority", EffectTests::potionsHavePriority);
         tests.add("effect/mobs_can_wear_hats", EffectTests::mobsCanWearHats);
     }
@@ -186,11 +184,9 @@ public final class EffectTests {
         for (int efficiency = 0; efficiency <= 5; efficiency++) {
             int level = efficiency;
             ItemStack hat = Hats.stack(helper, Hats.AQUANAUT_HELMET, level);
-            Set<String> affected = level > 3 ? Set.of(Platforms.FORGE) : Set.of();
-            KnownIssues.check(helper, ConfigTests.KI_AQUANAUT_HELMET, affected, () ->
-                    TestUtils.assertEquals(helper, Hats.wearing(helper, hat).getEffect(MobEffects.CONDUIT_POWER).getDuration(), (level + 1) * 60 * 20, "duration with efficiency " + level));
-            KnownIssues.check(helper, ConfigTests.KI_AQUANAUT_HELMET, affected, () -> Config.with("AQUANAUT_HELMET_EFFECT_TIME_WITH_EFFICIENCY_" + level, 11 + level, () ->
-                    TestUtils.assertEquals(helper, Hats.wearing(helper, hat).getEffect(MobEffects.CONDUIT_POWER).getDuration(), (11 + level) * 20, "changed duration with efficiency " + level)));
+            TestUtils.assertEquals(helper, Hats.wearing(helper, hat).getEffect(MobEffects.CONDUIT_POWER).getDuration(), (level + 1) * 60 * 20, "duration with efficiency " + level);
+            Config.with("AQUANAUT_HELMET_EFFECT_TIME_WITH_EFFICIENCY_" + level, 11 + level, () ->
+                    TestUtils.assertEquals(helper, Hats.wearing(helper, hat).getEffect(MobEffects.CONDUIT_POWER).getDuration(), (11 + level) * 20, "changed duration with efficiency " + level));
         }
         helper.succeed();
     }
@@ -317,11 +313,26 @@ public final class EffectTests {
         ItemStack hat = Hats.stack(Hats.WING_HELMET);
         var player = Hats.wearing(helper, hat);
         helper.assertTrue(scare(helper, player, hat), "the helmet is never afraid");
-        KnownIssues.run(helper, "KI-2: a scared wing helmet stops flying after at most one second", Platforms.ALL, () -> {
-            Hats.tick(player, 100);
-            Hats.assertEffect(helper, player, MobEffects.LEVITATION, 3, "after five seconds");
-            Hats.assertDamage(helper, hat, 5, "after five seconds");
-        });
+        Hats.tick(player, 100);
+        Hats.assertEffect(helper, player, MobEffects.LEVITATION, 3, "after five seconds");
+        Hats.assertDamage(helper, hat, 5, "after five seconds");
+        Hats.tick(player, 95);
+        Hats.assertEffect(helper, player, MobEffects.LEVITATION, 3, "shortly before ten seconds");
+        // must not be scared again
+        Config.with("WING_HELMET_LEVITATION_ENABLED", false, () -> Hats.tick(player, 10));
+        Hats.assertEffect(helper, player, MobEffects.LEVITATION, 0, "after ten seconds");
+        helper.succeed();
+    }
+
+    /** The same hat with another enchantment is another hat, so the effect of the old one ends. */
+    public static void swappedHat(GameTestHelper helper) {
+        var player = Hats.wearing(helper, Hats.stack(helper, Hats.BUNNY_EARS, 2));
+        Hats.tick(player, 5);
+        Hats.assertEffect(helper, player, MobEffects.JUMP_BOOST, 3, "with Efficiency II");
+        player.setItemSlot(EquipmentSlot.HEAD, Hats.stack(helper, Hats.BUNNY_EARS, 0));
+        Hats.tick(player, 5);
+        Hats.assertEffect(helper, player, MobEffects.JUMP_BOOST, 1, "after swapping to a hat without enchantment");
+        helper.succeed();
     }
 
     /** Hats in the hand or in the inventory do nothing. */

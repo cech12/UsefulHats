@@ -20,6 +20,7 @@ import de.cech12.usefulhats.platform.Services;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.EventPriority;
@@ -136,8 +137,7 @@ public class ModItems {
 
     private static void onLivingEquipmentChangeEvent(LivingEquipmentChangeEvent event) {
         if (event.getSlot() == EquipmentSlot.HEAD) {
-            UsefulHatsEventUtils.onUnequip(event.getEntity(), event.getFrom());
-            UsefulHatsEventUtils.onEquip(event.getEntity(), event.getTo());
+            UsefulHatsEventUtils.onHeadEquipmentChange(event.getEntity(), event.getFrom(), event.getTo());
         }
     }
 
@@ -149,6 +149,8 @@ public class ModItems {
 
     private static void onRightClickItemEvent(PlayerInteractEvent.RightClickItem event) {
         if (!event.isCanceled() && UsefulHatsEventUtils.shouldRightClickBeCancelled(event.getLevel(), event.getEntity(), event.getItemStack(), event.getHand())) {
+            //without this result the item in the other hand would be used, too
+            event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
         }
     }

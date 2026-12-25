@@ -1,7 +1,8 @@
 package de.cech12.usefulhats.gametest;
 
-import eu.pb4.trinkets.api.TrinketSlotAccess;
-import eu.pb4.trinkets.api.TrinketsApi;
+import dev.emi.trinkets.api.SlotReference;
+import dev.emi.trinkets.api.TrinketInventory;
+import dev.emi.trinkets.api.TrinketsApi;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
@@ -10,20 +11,24 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class TrinketsSlot implements AccessorySlot {
 
-    private static TrinketSlotAccess slot(ServerPlayer player) {
-        var inventory = TrinketsApi.getAttachment(player).getInventory("head/hat");
-        return inventory == null ? null : inventory.getSlotAccess(0);
+    private static TrinketInventory slot(ServerPlayer player) {
+        var head = TrinketsApi.getTrinketComponent(player).orElseThrow().getInventory().get("head");
+        return head == null ? null : head.get("hat");
     }
 
     @Override
     public boolean set(ServerPlayer player, ItemStack stack) {
-        TrinketSlotAccess slot = slot(player);
-        return slot != null && slot.set(stack);
+        TrinketInventory slot = slot(player);
+        if (slot == null || !stack.isEmpty() && !TrinketsApi.evaluatePredicateSet(slot.getSlotType().getValidatorPredicates(), stack, new SlotReference(slot, 0), player)) {
+            return false;
+        }
+        slot.setItem(0, stack);
+        return true;
     }
 
     @Override
     public ItemStack get(ServerPlayer player) {
-        return slot(player).get();
+        return slot(player).getItem(0);
     }
 
 }

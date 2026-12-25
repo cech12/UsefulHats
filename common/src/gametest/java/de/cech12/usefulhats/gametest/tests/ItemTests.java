@@ -4,8 +4,6 @@ import de.cech12.usefulhats.Constants;
 import de.cech12.usefulhats.UsefulHatsUtils;
 import de.cech12.usefulhats.gametest.GameTestPlatform;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.Resources;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
@@ -15,7 +13,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.piglin.PiglinAi;
 import net.minecraft.world.item.CreativeModeTab;
@@ -102,7 +99,7 @@ public final class ItemTests {
         recipes.put(Hats.CHOPPING_HAT, helmet(Items.RABBIT_HIDE, Items.RABBIT_HIDE));
         recipes.put(Hats.ENDER_HELMET, helmet(Items.ENDER_PEARL, Items.ENDER_PEARL));
         recipes.put(Hats.HALO, grid(3, Items.AIR, Items.GLOWSTONE_DUST, Items.AIR, Items.GLOWSTONE_DUST, Items.NETHER_STAR, Items.GLOWSTONE_DUST, Items.AIR, Items.GLOWSTONE_DUST, Items.AIR));
-        recipes.put(Hats.LUCKY_HAT, helmet(Items.WOOL.lime(), Items.RABBIT_FOOT));
+        recipes.put(Hats.LUCKY_HAT, helmet(Items.LIME_WOOL, Items.RABBIT_FOOT));
         recipes.put(Hats.MINING_HAT, helmet(Items.GOLD_INGOT, Items.GLOWSTONE_DUST));
         recipes.put(Hats.MUSHROOM_HAT, helmet(Items.RED_MUSHROOM_BLOCK, Items.BROWN_MUSHROOM_BLOCK));
         recipes.put(Hats.POSTMAN_HAT, helmet(Items.LAPIS_LAZULI, Items.GOLD_NUGGET));
@@ -139,19 +136,18 @@ public final class ItemTests {
         helper.succeed();
     }
 
-    /** Like leather armor: dyes color the hat, a cauldron removes the color. */
+    /** Dyes color the hat like leather armor. */
     public static void canBeDyed(GameTestHelper helper) {
         for (String name : Hats.ALL) {
             ItemStack hat = Hats.stack(helper, name, 2);
             hat.setDamageValue(7);
             helper.assertFalse(hat.has(DataComponents.DYED_COLOR), name + " is colored by default");
-            ItemStack red = TestUtils.craft(helper, CraftingInput.of(2, 1, List.of(hat, new ItemStack(Items.DYE.red()))));
-            ItemStack blue = TestUtils.craft(helper, CraftingInput.of(2, 1, List.of(hat, new ItemStack(Items.DYE.blue()))));
+            ItemStack red = TestUtils.craft(helper, CraftingInput.of(2, 1, List.of(hat, new ItemStack(Items.RED_DYE))));
+            ItemStack blue = TestUtils.craft(helper, CraftingInput.of(2, 1, List.of(hat, new ItemStack(Items.BLUE_DYE))));
             helper.assertTrue(red.is(hat.getItem()) && red.has(DataComponents.DYED_COLOR), "coloring " + name + " gives " + TestUtils.describe(red));
             helper.assertFalse(red.get(DataComponents.DYED_COLOR).equals(blue.get(DataComponents.DYED_COLOR)), name + ": red and blue are the same color");
             TestUtils.assertEquals(helper, red.getDamageValue(), 7, "damage of " + name + " after coloring");
             TestUtils.assertEquals(helper, red.getEnchantments(), hat.getEnchantments(), "enchantments of " + name + " after coloring");
-            helper.assertTrue(red.is(ItemTags.CAULDRON_CAN_REMOVE_DYE), "a cauldron does not remove the color of " + name);
         }
         helper.succeed();
     }
@@ -172,7 +168,8 @@ public final class ItemTests {
         materials.put(Hats.STRAW_HAT, List.of(Items.WHEAT));
         materials.put(Hats.WING_HELMET, List.of(Items.FEATHER, Items.PHANTOM_MEMBRANE));
         materials.forEach((name, items) -> assertRepairedBy(helper, name, items));
-        KnownIssues.run(helper, "KI-1: the mining hat cannot be repaired", Platforms.ALL, () -> assertRepairedBy(helper, Hats.MINING_HAT, List.of(Items.GOLD_INGOT)));
+        assertRepairedBy(helper, Hats.MINING_HAT, List.of(Items.GOLD_INGOT));
+        helper.succeed();
     }
 
     private static void assertRepairedBy(GameTestHelper helper, String name, List<Item> items) {

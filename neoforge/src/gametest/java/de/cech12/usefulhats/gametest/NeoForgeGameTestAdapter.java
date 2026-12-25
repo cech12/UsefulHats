@@ -4,12 +4,14 @@ import de.cech12.usefulhats.Constants;
 import de.cech12.usefulhats.platform.NeoForgeConfigHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.Connection;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.config.IConfigSpec;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.lang.reflect.Field;
@@ -112,6 +114,11 @@ public final class NeoForgeGameTestAdapter implements IGameTestPlatform {
         } catch (NoSuchFieldException e) {
             throw new IllegalStateException("Cannot access the config", e);
         }
+    }
+
+    @Override
+    public void prepareConnection(Connection connection) {
+        NetworkRegistry.configureMockConnection(connection);
     }
 
     @Override

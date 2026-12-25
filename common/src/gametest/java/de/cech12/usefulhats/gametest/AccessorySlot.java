@@ -6,8 +6,8 @@ import net.minecraft.world.item.ItemStack;
 import java.util.ServiceLoader;
 
 /**
- * The hat slot of the mod Trinkets. It is part of the test runtime on Fabric and NeoForge. The implementation is in the
- * gametest source set of the loader (see META-INF/services), Forge has none.
+ * The hat slot of Trinkets (Fabric) or Curios (NeoForge). These mods are part of the test runtime. The implementation is
+ * in the gametest source set of the loader (see META-INF/services), Forge has none.
  */
 public interface AccessorySlot {
 
@@ -22,5 +22,8 @@ public interface AccessorySlot {
     boolean set(ServerPlayer player, ItemStack stack);
 
     ItemStack get(ServerPlayer player);
+
+    /** Called after every tick of a mock player, which is not ticked by the world. */
+    default void tick(ServerPlayer player) {}
 
 }

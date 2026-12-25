@@ -3,8 +3,6 @@ package de.cech12.usefulhats.gametest.tests;
 import de.cech12.usefulhats.gametest.Config;
 import de.cech12.usefulhats.gametest.GameTestPlatform;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.Resources;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
@@ -15,7 +13,6 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 
@@ -35,14 +32,6 @@ public final class ConfigTests {
         tests.add("config/every_option_is_used", ConfigTests::everyOptionIsUsed);
         tests.add("config/values_are_limited", ConfigTests::valuesAreLimited);
         tests.add("config/tooltips_show_defaults_and_ranges", ConfigTests::tooltipsShowDefaultsAndRanges);
-    }
-
-    static final String KI_STRAW_HAT = "KI-6: the default durability of the straw hat is wrong";
-    static final String KI_AQUANAUT_HELMET = "KI-7: the effect times of the aquanaut helmet for Efficiency IV and V are ignored";
-
-    /** Loaders on which the option has no effect. */
-    private static Set<String> ignoredOn(String option) {
-        return option.equals("AQUANAUT_HELMET_EFFECT_TIME_WITH_EFFICIENCY_4") || option.equals("AQUANAUT_HELMET_EFFECT_TIME_WITH_EFFICIENCY_5") ? Set.of(Platforms.FORGE) : Set.of();
     }
 
     /** All number options. The Fabric config stores the speeds as percent, the test adapter converts them. */
@@ -118,16 +107,14 @@ public final class ConfigTests {
     /** Asserts that the config service returns these values for all options. */
     private static void assertValues(GameTestHelper helper, Map<String, Object> expected, String situation) {
         Map<String, Object> actual = serviceValues();
-        expected.forEach((option, value) -> KnownIssues.check(helper, KI_AQUANAUT_HELMET, ignoredOn(option), () ->
-                TestUtils.assertEquals(helper, actual.get(option), value, option + " " + situation)));
+        expected.forEach((option, value) ->
+                TestUtils.assertEquals(helper, actual.get(option), value, option + " " + situation));
     }
 
     /** The defaults of the config definition are the documented ones and are used by the test environment "default". */
     public static void defaultValues(GameTestHelper helper) {
-        defaults().forEach((option, value) -> {
-            KnownIssues.check(helper, KI_STRAW_HAT, option.equals("STRAW_HAT_DURABILITY") ? Set.of(Platforms.FORGE, Platforms.NEOFORGE) : Set.of(), () ->
-                    TestUtils.assertEquals(helper, GameTestPlatform.INSTANCE.defaultConfig().get(option), value, "default of " + option));
-        });
+        defaults().forEach((option, value) ->
+                TestUtils.assertEquals(helper, GameTestPlatform.INSTANCE.defaultConfig().get(option), value, "default of " + option));
         TestUtils.assertEquals(helper, GameTestPlatform.INSTANCE.defaultConfig().keySet(), defaults().keySet(), "tested options");
         assertValues(helper, GameTestPlatform.INSTANCE.defaultConfig(), "by default");
         helper.succeed();
@@ -150,23 +137,13 @@ public final class ConfigTests {
         helper.succeed();
     }
 
-    private static Map<String, Object> valuesWithoutIgnoredOptions() {
-        Map<String, Object> values = serviceValues();
-        values.keySet().removeIf(option -> ignoredOn(option).contains(Platforms.current()));
-        return values;
-    }
-
     /** Every option changes exactly one value (the hats are not mixed up). */
     public static void everyOptionIsUsed(GameTestHelper helper) {
-        Map<String, Object> before = valuesWithoutIgnoredOptions();
+        Map<String, Object> before = serviceValues();
         changedValues().forEach((option, value) -> {
-            KnownIssues.check(helper, KI_AQUANAUT_HELMET, ignoredOn(option), () -> Config.with(option, value, () ->
-                    TestUtils.assertEquals(helper, serviceValues().get(option), value, "value of " + option)));
-            if (!ignoredOn(option).contains(Platforms.current())) {
-                Map<String, Object> expected = new HashMap<>(before);
-                expected.put(option, value);
-                Config.with(option, value, () -> TestUtils.assertEquals(helper, valuesWithoutIgnoredOptions(), expected, "values after changing " + option));
-            }
+            Map<String, Object> expected = new HashMap<>(before);
+            expected.put(option, value);
+            Config.with(option, value, () -> TestUtils.assertEquals(helper, serviceValues(), expected, "values after changing " + option));
         });
         helper.succeed();
     }
@@ -179,12 +156,12 @@ public final class ConfigTests {
 
     /** Values outside the documented ranges are never used. The nearest limit is used instead. */
     public static void valuesAreLimited(GameTestHelper helper) {
-        numbers().forEach((option, number) -> KnownIssues.check(helper, KI_AQUANAUT_HELMET, ignoredOn(option), () -> {
+        numbers().forEach((option, number) -> {
             TestUtils.assertEquals(helper, valueOf(option, number, number.min()), number.min(), option + " with its minimum");
             TestUtils.assertEquals(helper, valueOf(option, number, number.max()), number.max(), option + " with its maximum");
             TestUtils.assertEquals(helper, valueOf(option, number, number.min() - 1), number.min(), option + " below its minimum");
             TestUtils.assertEquals(helper, valueOf(option, number, number.max() + 1), number.max(), option + " above its maximum");
-        }));
+        });
         helper.succeed();
     }
 

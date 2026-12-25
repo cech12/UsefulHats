@@ -1,6 +1,7 @@
 package de.cech12.usefulhats.gametest;
 
 import net.minecraft.core.Holder;
+import net.minecraft.network.Connection;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 
@@ -42,6 +43,13 @@ public interface IGameTestPlatform {
      * @return false if the config of the loader is always loaded, then the code is not executed
      */
     boolean whileConfigIsNotLoaded(Runnable code);
+
+    /**
+     * Prepares the connection of a mock player, so that loaders and other mods can send their packets to it.
+     *
+     * @param connection connection without a client
+     */
+    default void prepareConnection(Connection connection) {}
 
     /**
      * Checks if an item can get the enchantment (enchanted book in an anvil).
