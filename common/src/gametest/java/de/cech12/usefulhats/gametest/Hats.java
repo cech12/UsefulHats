@@ -78,6 +78,9 @@ public final class Hats {
         for (int i = 0; i < ticks; i++) {
             player.tickCount++;
             player.doTick();
+            if (AccessorySlot.INSTANCE != null) {
+                AccessorySlot.INSTANCE.tick(player);
+            }
         }
     }
 

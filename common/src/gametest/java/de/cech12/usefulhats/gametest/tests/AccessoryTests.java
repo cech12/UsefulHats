@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Blocks;
 import java.util.List;
 
 /**
- * Hats in the hat slot of Trinkets (Fabric, NeoForge). These tests do nothing on Forge.
+ * Hats in the hat slot of Trinkets (Fabric) or Curios (NeoForge). These tests do nothing on Forge.
  */
 public final class AccessoryTests {
 

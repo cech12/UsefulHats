@@ -2,8 +2,6 @@ package de.cech12.usefulhats.gametest.tests;
 
 import de.cech12.usefulhats.gametest.Config;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -16,8 +14,6 @@ import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-
-import java.util.Set;
 
 /**
  * Lucky hat: Luck until something was fished or killed, then ten seconds of Bad Luck.
@@ -84,14 +80,13 @@ public final class LuckyHatTests {
     }
 
     public static void badLuckAfterShooting(GameTestHelper helper) {
-        KnownIssues.run(helper, "KI-3: the lucky hat ignores mobs that are killed by arrows", Set.of(Platforms.FORGE), () -> {
-            ItemStack hat = Hats.stack(Hats.LUCKY_HAT);
-            var player = Hats.wearing(helper, hat);
-            Hats.tick(player, 3);
-            Arrow arrow = new Arrow(helper.getLevel(), player, new ItemStack(Items.ARROW), new ItemStack(Items.BOW));
-            kill(helper, helper.getLevel().damageSources().arrow(arrow, player));
-            assertBadLuck(helper, player, hat, "after shooting a pig");
-        });
+        ItemStack hat = Hats.stack(Hats.LUCKY_HAT);
+        var player = Hats.wearing(helper, hat);
+        Hats.tick(player, 3);
+        Arrow arrow = new Arrow(helper.getLevel(), player, new ItemStack(Items.ARROW), new ItemStack(Items.BOW));
+        kill(helper, helper.getLevel().damageSources().arrow(arrow, player));
+        assertBadLuck(helper, player, hat, "after shooting a pig");
+        helper.succeed();
     }
 
     /** Retrieves a fishing hook with a biting fish, or with a hooked pig. */

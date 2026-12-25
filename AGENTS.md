@@ -23,7 +23,7 @@ The complete feature catalog, the matching tests and the known issues are in [TE
   lives in cech12/MinecraftModActions; it reads the dependencies from the mod metadata and tests with the build and
   the minimum versions (weekly also with the newest versions, `server-starttest-newest.yml`; scheduled runs only
   happen on the default branch `26.x`, on older version branches start it manually).
-- Integrations: Cloth Config (required) and ModMenu (optional) on Fabric only, Trinkets on Fabric and NeoForge, Curios on NeoForge. The code for Accessories is commented out until it supports Minecraft 26.3.
+- Integrations: Cloth Config (required) and ModMenu (optional) on Fabric only, Trinkets on Fabric and NeoForge, Curios on NeoForge. The code for Accessories is commented out until it supports Minecraft 26.2.
 
 ## Build and test
 
@@ -52,8 +52,8 @@ and game tests in one job, then the server start test, for every loader on every
 ## Do not
 
 - Push directly to version branches (`26.x`, `1.21.1`, ...) or `main`. Use a feature branch and a pull request.
-- Create tags or releases, touch the publish jobs of the CI or any secrets. Change `mod_version` only in a bugfix pull
-  request, together with its CHANGELOG entry (4th digit for bugfixes); the maintainer tags and releases.
+- Create tags or releases, touch the publish jobs of the CI or any secrets. Do not change
+  `mod_version`: changes get a CHANGELOG entry under `## [Unreleased]`, the maintainer sets the version with the release.
 - Change mod behavior in a test-only PR. If a test reveals a bug that is not fixed in the same pull request, mark it
   with `KnownIssues` and open an issue.
 

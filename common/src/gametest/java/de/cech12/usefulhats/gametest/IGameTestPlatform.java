@@ -1,6 +1,7 @@
 package de.cech12.usefulhats.gametest;
 
 import net.minecraft.core.Holder;
+import net.minecraft.network.Connection;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 
@@ -51,5 +52,12 @@ public interface IGameTestPlatform {
      * @return true if the item supports the enchantment
      */
     boolean canEnchant(ItemStack stack, Holder<Enchantment> enchantment);
+
+    /**
+     * Prepares the connection of a mock player, so that loaders and other mods can send their packets to it.
+     *
+     * @param connection connection without a client
+     */
+    default void prepareConnection(Connection connection) {}
 
 }
