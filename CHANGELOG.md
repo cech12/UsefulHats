@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [this versioning scheme](https://gist.github.com/cech12/69319028e88c50349a6b044000a6607b).
 
 ## [Unreleased]
+### Changed
+- Trinkets Updated 4.1.1 or newer is required if it is installed, 4.1.0-beta.2 crashed the server start with NeoForge (NeoForge, Fabric/Quilt)
+
 ### Fixed
 - the suggested Trinkets mod used the id of the old Trinkets instead of Trinkets Updated (Fabric/Quilt)
 - the mining hat could not be repaired with gold ingots #99
