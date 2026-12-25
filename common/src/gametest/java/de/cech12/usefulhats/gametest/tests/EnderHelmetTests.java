@@ -109,12 +109,11 @@ public final class EnderHelmetTests {
 
     /** The game also uses the item in the other hand if the first one reports that it did nothing. */
     public static void otherHand(GameTestHelper helper) {
-        KnownIssues.run(helper, "KI-8: teleporting with the ender helmet also uses the item in the other hand", Set.of(Platforms.FORGE, Platforms.NEOFORGE), () -> {
-            var player = player(helper, GameType.SURVIVAL, helmet(helper));
-            var result = TestUtils.use(helper, player);
-            helper.assertTrue(isAtTarget(helper, player), "the player was not teleported");
-            helper.assertTrue(result.consumesAction(), "result of using the ender pearl is " + result);
-        });
+        var player = player(helper, GameType.SURVIVAL, helmet(helper));
+        var result = TestUtils.use(helper, player);
+        helper.assertTrue(isAtTarget(helper, player), "the player was not teleported");
+        KnownIssues.run(helper, "KI-8: teleporting with the ender helmet also uses the item in the other hand", Set.of(Platforms.FORGE, Platforms.NEOFORGE), () ->
+                helper.assertTrue(result.consumesAction(), "result of using the ender pearl is " + result));
     }
 
     public static void creativeMode(GameTestHelper helper) {
