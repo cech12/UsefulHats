@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "usefulhats:ender_helmet/stores_the_position",
+  "environment": "usefulhats:default",
+  "structure": "usefulhats:platform",
+  "max_ticks": 100
+}

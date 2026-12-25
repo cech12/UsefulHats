@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "usefulhats:halo/is_damaged_after_respawn",
+  "environment": "usefulhats:default",
+  "structure": "usefulhats:platform",
+  "max_ticks": 100
+}
