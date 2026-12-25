@@ -204,7 +204,7 @@ Every `runGameTestServer` run measures the coverage of the mod classes with JaCo
 
 | Loader | Lines | Instructions | Branches |
 |---|---|---|---|
-| Fabric | 97.8% | 97.8% | 84.2% |
+| Fabric | 97.3% | 97.3% | 82.9% |
 | Forge | 97.6% | 97.3% | 84.0% |
 | NeoForge | 97.7% | 97.4% | 82.7% |
 
