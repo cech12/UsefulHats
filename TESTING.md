@@ -138,7 +138,7 @@ are affected by a known issue (see below).
 | Tooltips with config values and enchantment | `tooltip/default`, `tooltip/efficiency`, `tooltip/config`, `item/roman_numbers` |
 | Durability, breaking, unbreakable hats, disabled damage, creative mode | `durability/is_configurable`, `durability/hat_breaks`, `durability/unbreakable`, `durability/damage_can_be_disabled`, `durability/creative_mode` |
 | The stocking cap is damaged by chance | `durability/stocking_cap` |
-| Only worn hats work, potions have priority, mobs can wear hats | `effect/only_worn_hats_work`, `effect/potions_have_priority`, `effect/mobs_can_wear_hats` |
+| Only worn hats work, potions have priority, mobs can wear hats | `effect/only_worn_hats_work`, `effect/swapped_hat`, `effect/potions_have_priority`, `effect/mobs_can_wear_hats` |
 | Hat slot of Trinkets, also together with a hat on the head | `accessory/slot_accepts_all_hats`, `accessory/hat_works`, `accessory/two_hats`, `accessory/same_hat_twice` |
 
 ### Effects
@@ -170,7 +170,7 @@ are affected by a known issue (see below).
 | Storing the position | `ender_helmet/stores_the_position`, `ender_helmet/position_is_saved` |
 | Teleporting | `ender_helmet/teleports`, `ender_helmet/other_hand`, `ender_helmet/creative_mode`, `ender_helmet/without_position`, `ender_helmet/other_items` |
 | Impossible positions, other dimensions | `ender_helmet/obstructed_position`, `ender_helmet/other_dimension`, `ender_helmet/other_dimension_can_be_disabled`, `ender_helmet/unknown_dimension` |
-| Mobs do not attack the owner of a halo, except bosses and in the Nether | `halo/mobs_do_not_attack`, `halo/mobs_forget_their_target`, `halo/bosses_attack`, `halo/nether`, `halo/zombified_piglins` |
+| Mobs do not attack the owner of a halo, except bosses and in the Nether | `halo/mobs_do_not_attack`, `halo/mobs_forget_their_target`, `halo/far_mobs_forget_their_target`, `halo/bosses_attack`, `halo/nether`, `halo/zombified_piglins` |
 | A halo in the hand has no effect | `halo/in_the_hand` |
 | Damage of the halo | `halo/is_damaged`, `halo/is_damaged_after_respawn` |
 

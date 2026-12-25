@@ -31,6 +31,7 @@ public final class HaloTests {
         tests.add("halo/mobs_do_not_attack", HaloTests::mobsDoNotAttack);
         tests.add("halo/bosses_attack", HaloTests::bossesAttack);
         tests.add("halo/mobs_forget_their_target", HaloTests::mobsForgetTheirTarget);
+        tests.add("halo/far_mobs_forget_their_target", HaloTests::farMobsForgetTheirTarget);
         tests.add("halo/in_the_hand", HaloTests::inTheHand);
         tests.add("halo/is_damaged", HaloTests::isDamaged);
         tests.add("halo/is_damaged_after_respawn", HaloTests::isDamagedAfterRespawn);
@@ -88,6 +89,19 @@ public final class HaloTests {
         Hats.tick(player, 1);
         TestUtils.assertEquals(helper, zombie.getTarget(), null, "target after putting on the halo");
         TestUtils.assertEquals(helper, busy.getTarget(), other, "target of a zombie that attacks somebody else");
+        helper.succeed();
+    }
+
+    /** A mob that was too far away when the halo was put on forgets its target when it tries to keep it. */
+    public static void farMobsForgetTheirTarget(GameTestHelper helper) {
+        var player = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
+        Mob zombie = zombie(helper);
+        zombie.setTarget(player);
+        TestUtils.assertEquals(helper, zombie.getTarget(), player, "target before putting on the halo");
+        // without a tick, the player does not react to the new hat
+        player.setItemSlot(EquipmentSlot.HEAD, Hats.stack(Hats.HALO));
+        zombie.setTarget(player);
+        TestUtils.assertEquals(helper, zombie.getTarget(), null, "target after trying to keep it");
         helper.succeed();
     }
 

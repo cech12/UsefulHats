@@ -45,6 +45,7 @@ public final class EffectTests {
         tests.add("effect/wing_helmet_is_scared", EffectTests::wingHelmetIsScared);
         tests.add("effect/wing_helmet_flies_away", EffectTests::wingHelmetFliesAway);
         tests.add("effect/only_worn_hats_work", EffectTests::onlyWornHatsWork);
+        tests.add("effect/swapped_hat", EffectTests::swappedHat);
         tests.add("effect/potions_have_priority", EffectTests::potionsHavePriority);
         tests.add("effect/mobs_can_wear_hats", EffectTests::mobsCanWearHats);
     }
@@ -315,6 +316,22 @@ public final class EffectTests {
         Hats.tick(player, 100);
         Hats.assertEffect(helper, player, MobEffects.LEVITATION, 3, "after five seconds");
         Hats.assertDamage(helper, hat, 5, "after five seconds");
+        Hats.tick(player, 95);
+        Hats.assertEffect(helper, player, MobEffects.LEVITATION, 3, "shortly before ten seconds");
+        // must not be scared again
+        Config.with("WING_HELMET_LEVITATION_ENABLED", false, () -> Hats.tick(player, 10));
+        Hats.assertEffect(helper, player, MobEffects.LEVITATION, 0, "after ten seconds");
+        helper.succeed();
+    }
+
+    /** The same hat with another enchantment is another hat, so the effect of the old one ends. */
+    public static void swappedHat(GameTestHelper helper) {
+        var player = Hats.wearing(helper, Hats.stack(helper, Hats.BUNNY_EARS, 2));
+        Hats.tick(player, 5);
+        Hats.assertEffect(helper, player, MobEffects.JUMP_BOOST, 3, "with Efficiency II");
+        player.setItemSlot(EquipmentSlot.HEAD, Hats.stack(helper, Hats.BUNNY_EARS, 0));
+        Hats.tick(player, 5);
+        Hats.assertEffect(helper, player, MobEffects.JUMP_BOOST, 1, "after swapping to a hat without enchantment");
         helper.succeed();
     }
 

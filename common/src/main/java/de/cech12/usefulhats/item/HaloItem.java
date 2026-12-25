@@ -65,6 +65,10 @@ public class HaloItem extends AbstractHatItem implements IAttackTargetChanger, I
                 PREVIOUS_DAMAGE_TICK_OF_ENTITY.put(target, target.tickCount);
             }
         }
+        //mobs that were too far away when the halo was equipped still have their target
+        if (entity instanceof Mob mob && mob.getTarget() == target) {
+            mob.setTarget(null);
+        }
         return true;
     }
 
