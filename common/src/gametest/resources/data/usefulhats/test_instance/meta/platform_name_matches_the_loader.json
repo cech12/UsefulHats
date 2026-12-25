@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "usefulhats:meta/platform_name_matches_the_loader",
+  "environment": "usefulhats:default",
+  "structure": "usefulhats:platform",
+  "max_ticks": 100
+}
