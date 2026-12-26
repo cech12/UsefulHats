@@ -1,6 +1,7 @@
 package de.cech12.usefulhats.gametest.tests;
 
 import de.cech12.usefulhats.gametest.Config;
+import de.cech12.usefulhats.gametest.Day;
 import de.cech12.usefulhats.gametest.Hats;
 import de.cech12.usefulhats.gametest.Night;
 import de.cech12.usefulhats.gametest.TestUtils;
@@ -222,11 +223,12 @@ public final class EffectTests {
     }
 
     public static void miningHatInTheLight(GameTestHelper helper) {
-        var player = Hats.wearing(helper, Hats.stack(Hats.MINING_HAT), new ItemStack(Items.IRON_PICKAXE));
-        helper.assertTrue(helper.getLevel().getMaxLocalRawBrightness(player.blockPosition()) >= 8, "test setup broken: it is dark");
-        Hats.tick(player, 5);
-        Hats.assertEffect(helper, player, MobEffects.NIGHT_VISION, 0, "in the light");
-        helper.succeed();
+        Day.startSequence(helper).thenExecute(() -> {
+            var player = Hats.wearing(helper, Hats.stack(Hats.MINING_HAT), new ItemStack(Items.IRON_PICKAXE));
+            helper.assertTrue(helper.getLevel().getMaxLocalRawBrightness(player.blockPosition()) >= 8, "test setup broken: it is dark");
+            Hats.tick(player, 5);
+            Hats.assertEffect(helper, player, MobEffects.NIGHT_VISION, 0, "in the light");
+        }).thenSucceed();
     }
 
     private static ServerPlayer falling(GameTestHelper helper, ItemStack hat) {
