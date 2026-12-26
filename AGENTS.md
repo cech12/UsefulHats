@@ -23,7 +23,7 @@ The complete feature catalog, the matching tests and the known issues are in [TE
   lives in cech12/MinecraftModActions; it reads the dependencies from the mod metadata and tests with the build and
   the minimum versions (weekly also with the newest versions, `server-starttest-newest.yml`; scheduled runs only
   happen on the default branch `26.x`, on older version branches start it manually).
-- Integrations: Cloth Config (required) and ModMenu (optional) on Fabric only, Trinkets on Fabric and NeoForge, Curios on NeoForge. The code for Accessories is commented out until it supports Minecraft 26.3.
+- Integrations: Cloth Config (required) and ModMenu (optional) on Fabric only, Trinkets on Fabric and NeoForge, Curios on NeoForge. The code for Accessories is commented out until it supports Minecraft 26.4.
 
 ## Build and test
 
