@@ -3,7 +3,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [this versioning scheme](https://gist.github.com/cech12/69319028e88c50349a6b044000a6607b).
 
-## [Unreleased]
+## [1.21.11-6.12.2.1] - 2026-12-26
 ### Fixed
 - the mining hat could not be repaired with gold ingots #99
 - a scared wing helmet stopped flying after at most one second instead of ten seconds #100
