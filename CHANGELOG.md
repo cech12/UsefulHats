@@ -3,6 +3,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [this versioning scheme](https://gist.github.com/cech12/69319028e88c50349a6b044000a6607b).
 
+## [Unreleased]
+### Fixed
+- the suggested Trinkets mod used the id of the old Trinkets instead of Trinkets Updated (Fabric/Quilt)
+- the mining hat could not be repaired with gold ingots #99
+- a scared wing helmet stopped flying after at most one second instead of ten seconds #100
+- the lucky hat ignored mobs that were killed by arrows and other projectiles (Forge) #101
+- hats reacted to being taken into the hand (Fabric/Quilt) #102
+- the halo was not damaged for a long time after a respawn #103
+- the default durability of the straw hat was 600 instead of 300, existing config files keep their value (Forge, NeoForge) #104
+- the aquanaut helmet ignored the effect times for Efficiency IV and V (Forge) #105
+- teleporting with the ender helmet also used the item in the other hand (Forge, NeoForge) #106
+
 ## [26.1.2-7.1.1.0] - 2026-06-07
 ### Added
 - re-added Trinkets (Updated) support (NeoForge & Fabric/Quilt)

@@ -2,8 +2,8 @@ package de.cech12.usefulhats.gametest;
 
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
-import net.minecraft.advancements.triggers.InventoryChangeTrigger;
-import net.minecraft.advancements.triggers.RecipeUnlockedTrigger;
+import net.minecraft.advancements.criterion.InventoryChangeTrigger;
+import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -73,6 +73,7 @@ public final class TestUtils {
         gameType.updatePlayerAbilities(player.getAbilities());
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);
+        GameTestPlatform.INSTANCE.prepareConnection(connection);
         new ServerGamePacketListenerImpl(helper.getLevel().getServer(), connection, player, CommonListenerCookie.createInitial(profile, false));
         Vec3 pos = helper.absoluteVec(Vec3.atBottomCenterOf(CENTER.north()));
         player.snapTo(pos.x, pos.y, pos.z, 0, 0);

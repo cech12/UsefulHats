@@ -17,6 +17,7 @@ import de.cech12.usefulhats.item.StrawHatItem;
 import de.cech12.usefulhats.item.WingHelmetItem;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -96,7 +97,7 @@ public class ModItems {
 
     @SubscribeEvent
     public static void onLivingDropsEvent(LivingDropsEvent event) {
-        UsefulHatsEventUtils.onLivingDiesBecauseOf(event.getSource().getDirectEntity());
+        UsefulHatsEventUtils.onLivingDiesBecauseOf(event.getSource().getEntity());
     }
 
     @SubscribeEvent
@@ -114,8 +115,7 @@ public class ModItems {
     @SubscribeEvent
     public static void onLivingEquipmentChangeEvent(LivingEquipmentChangeEvent event) {
         if (event.getSlot() == EquipmentSlot.HEAD) {
-            UsefulHatsEventUtils.onUnequip(event.getEntity(), event.getFrom());
-            UsefulHatsEventUtils.onEquip(event.getEntity(), event.getTo());
+            UsefulHatsEventUtils.onHeadEquipmentChange(event.getEntity(), event.getFrom(), event.getTo());
         }
     }
 
@@ -126,7 +126,12 @@ public class ModItems {
 
     @SubscribeEvent
     public static boolean onRightClickItemEvent(PlayerInteractEvent.RightClickItem event) {
-        return UsefulHatsEventUtils.shouldRightClickBeCancelled(event.getLevel(), event.getEntity(), event.getItemStack(), event.getHand());
+        if (UsefulHatsEventUtils.shouldRightClickBeCancelled(event.getLevel(), event.getEntity(), event.getItemStack(), event.getHand())) {
+            //without this result the item in the other hand would be used, too
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            return true;
+        }
+        return false;
     }
 
 }

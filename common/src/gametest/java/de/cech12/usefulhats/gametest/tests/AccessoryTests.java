@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Blocks;
 import java.util.List;
 
 /**
- * Hats in the hat slot of Trinkets (Fabric, NeoForge). These tests do nothing on Forge.
+ * Hats in the hat slot of Trinkets (Fabric) or Curios (NeoForge). These tests do nothing on Forge.
  */
 public final class AccessoryTests {
 
@@ -59,7 +59,7 @@ public final class AccessoryTests {
             Hats.tick(player, 1);
             Hats.assertEffect(helper, player, MobEffects.LEVITATION, 0, "after emptying the slot");
             // mobs forget their target when a halo is put into the slot
-            var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityTypes.ZOMBIE, TestUtils.CENTER);
+            var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, TestUtils.CENTER);
             zombie.setTarget(player);
             AccessorySlot.INSTANCE.set(player, Hats.stack(Hats.HALO));
             Hats.tick(player, 1);

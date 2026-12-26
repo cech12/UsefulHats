@@ -2,8 +2,6 @@ package de.cech12.usefulhats.gametest.tests;
 
 import de.cech12.usefulhats.gametest.Config;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -11,13 +9,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-
-import java.util.Set;
 
 /**
  * Lucky hat: Luck until something was fished or killed, then ten seconds of Bad Luck.
@@ -53,7 +49,7 @@ public final class LuckyHatTests {
 
     /** Kills a pig. */
     private static void kill(GameTestHelper helper, DamageSource source) {
-        var pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, TestUtils.CENTER);
+        var pig = helper.spawnWithNoFreeWill(EntityType.PIG, TestUtils.CENTER);
         pig.hurtServer(helper.getLevel(), source, 1000);
         helper.assertTrue(pig.isDeadOrDying(), "test setup broken: the pig is still alive");
     }
@@ -84,14 +80,13 @@ public final class LuckyHatTests {
     }
 
     public static void badLuckAfterShooting(GameTestHelper helper) {
-        KnownIssues.run(helper, "KI-3: the lucky hat ignores mobs that are killed by arrows", Set.of(Platforms.FORGE), () -> {
-            ItemStack hat = Hats.stack(Hats.LUCKY_HAT);
-            var player = Hats.wearing(helper, hat);
-            Hats.tick(player, 3);
-            Arrow arrow = new Arrow(helper.getLevel(), player, new ItemStack(Items.ARROW), new ItemStack(Items.BOW));
-            kill(helper, helper.getLevel().damageSources().arrow(arrow, player));
-            assertBadLuck(helper, player, hat, "after shooting a pig");
-        });
+        ItemStack hat = Hats.stack(Hats.LUCKY_HAT);
+        var player = Hats.wearing(helper, hat);
+        Hats.tick(player, 3);
+        Arrow arrow = new Arrow(helper.getLevel(), player, new ItemStack(Items.ARROW), new ItemStack(Items.BOW));
+        kill(helper, helper.getLevel().damageSources().arrow(arrow, player));
+        assertBadLuck(helper, player, hat, "after shooting a pig");
+        helper.succeed();
     }
 
     /** Retrieves a fishing hook with a biting fish, or with a hooked pig. */
@@ -101,7 +96,7 @@ public final class LuckyHatTests {
         try {
             var field = FishingHook.class.getDeclaredField(bite ? "nibble" : "hookedIn");
             field.setAccessible(true);
-            field.set(hook, bite ? (Object) 20 : helper.spawnWithNoFreeWill(EntityTypes.PIG, TestUtils.CENTER));
+            field.set(hook, bite ? (Object) 20 : helper.spawnWithNoFreeWill(EntityType.PIG, TestUtils.CENTER));
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("test setup broken: " + e, e);
         }

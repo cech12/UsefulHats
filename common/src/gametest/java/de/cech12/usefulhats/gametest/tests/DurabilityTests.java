@@ -2,8 +2,6 @@ package de.cech12.usefulhats.gametest.tests;
 
 import de.cech12.usefulhats.gametest.Config;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
 import net.minecraft.core.component.DataComponents;
@@ -15,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 
 import java.util.Map;
-import java.util.Set;
 
 /**
  * Durability and breaking of the hats. The shulker helmet is used for the common rules: it is damaged every second.
@@ -43,8 +40,7 @@ public final class DurabilityTests {
         for (String name : Hats.ALL) {
             ItemStack hat = Hats.stack(name);
             helper.assertTrue(hat.isDamageableItem(), name + " cannot be damaged");
-            KnownIssues.check(helper, ConfigTests.KI_STRAW_HAT, name.equals(Hats.STRAW_HAT) ? Set.of(Platforms.FORGE, Platforms.NEOFORGE) : Set.of(), () ->
-                    TestUtils.assertEquals(helper, hat.getMaxDamage(), DURABILITY.get(name), "durability of " + name));
+            TestUtils.assertEquals(helper, hat.getMaxDamage(), DURABILITY.get(name), "durability of " + name);
             Config.with(Hats.option(name, "DURABILITY"), 7, () -> TestUtils.assertEquals(helper, hat.getMaxDamage(), 7, "changed durability of " + name));
         }
         helper.assertTrue(new ItemStack(net.minecraft.world.item.Items.IRON_HELMET).isDamageableItem(), "other items cannot be damaged any more");

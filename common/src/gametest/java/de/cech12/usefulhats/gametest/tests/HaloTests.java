@@ -2,15 +2,13 @@ package de.cech12.usefulhats.gametest.tests;
 
 import de.cech12.usefulhats.gametest.Config;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -21,7 +19,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
-import java.util.Set;
 
 /**
  * Halo: mobs do not attack its owner, except bosses and in the Nether.
@@ -34,6 +31,7 @@ public final class HaloTests {
         tests.add("halo/mobs_do_not_attack", HaloTests::mobsDoNotAttack);
         tests.add("halo/bosses_attack", HaloTests::bossesAttack);
         tests.add("halo/mobs_forget_their_target", HaloTests::mobsForgetTheirTarget);
+        tests.add("halo/far_mobs_forget_their_target", HaloTests::farMobsForgetTheirTarget);
         tests.add("halo/in_the_hand", HaloTests::inTheHand);
         tests.add("halo/is_damaged", HaloTests::isDamaged);
         tests.add("halo/is_damaged_after_respawn", HaloTests::isDamagedAfterRespawn);
@@ -42,7 +40,7 @@ public final class HaloTests {
     }
 
     private static Mob zombie(GameTestHelper helper) {
-        return helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, TestUtils.CENTER);
+        return helper.spawnWithNoFreeWill(EntityType.ZOMBIE, TestUtils.CENTER);
     }
 
     public static void mobsDoNotAttack(GameTestHelper helper) {
@@ -64,7 +62,7 @@ public final class HaloTests {
     public static void bossesAttack(GameTestHelper helper) {
         ItemStack hat = Hats.stack(Hats.HALO);
         var player = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
-        Mob wither = helper.spawnWithNoFreeWill(EntityTypes.WITHER, TestUtils.CENTER);
+        Mob wither = helper.spawnWithNoFreeWill(EntityType.WITHER, TestUtils.CENTER);
         wither.setTarget(player);
         player.setItemSlot(EquipmentSlot.HEAD, hat);
         Hats.tick(player, 1);
@@ -94,17 +92,29 @@ public final class HaloTests {
         helper.succeed();
     }
 
+    /** A mob that was too far away when the halo was put on forgets its target when it tries to keep it. */
+    public static void farMobsForgetTheirTarget(GameTestHelper helper) {
+        var player = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
+        Mob zombie = zombie(helper);
+        zombie.setTarget(player);
+        TestUtils.assertEquals(helper, zombie.getTarget(), player, "target before putting on the halo");
+        // without a tick, the player does not react to the new hat
+        player.setItemSlot(EquipmentSlot.HEAD, Hats.stack(Hats.HALO));
+        zombie.setTarget(player);
+        TestUtils.assertEquals(helper, zombie.getTarget(), null, "target after trying to keep it");
+        helper.succeed();
+    }
+
     /** A halo in the hand must not have an effect. */
     public static void inTheHand(GameTestHelper helper) {
-        KnownIssues.run(helper, "KI-4: hats react to being taken into the hand", Set.of(Platforms.FABRIC), () -> {
-            var player = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
-            Hats.tick(player, 1);
-            Mob zombie = zombie(helper);
-            zombie.setTarget(player);
-            player.setItemSlot(EquipmentSlot.MAINHAND, Hats.stack(Hats.HALO));
-            Hats.tick(player, 1);
-            TestUtils.assertEquals(helper, zombie.getTarget(), player, "target after taking the halo into the hand");
-        });
+        var player = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
+        Hats.tick(player, 1);
+        Mob zombie = zombie(helper);
+        zombie.setTarget(player);
+        player.setItemSlot(EquipmentSlot.MAINHAND, Hats.stack(Hats.HALO));
+        Hats.tick(player, 1);
+        TestUtils.assertEquals(helper, zombie.getTarget(), player, "target after taking the halo into the hand");
+        helper.succeed();
     }
 
     /** At most one damage per second, no matter how many mobs want to attack. */
@@ -135,15 +145,14 @@ public final class HaloTests {
         var player = Hats.wearing(helper, Hats.stack(Hats.HALO));
         player.tickCount = 5000;
         zombie.setTarget(player);
-        KnownIssues.run(helper, "KI-5: the halo is not damaged for a long time after a respawn", Platforms.ALL, () -> {
-            ItemStack hat = Hats.stack(Hats.HALO);
-            ServerPlayer respawned = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
-            respawned.setId(player.getId());
-            respawned.setItemSlot(EquipmentSlot.HEAD, hat);
-            Hats.tick(respawned, 100);
-            zombie.setTarget(respawned);
-            Hats.assertDamage(helper, hat, 1, "after a respawn");
-        });
+        ItemStack hat = Hats.stack(Hats.HALO);
+        ServerPlayer respawned = TestUtils.player(helper, GameType.SURVIVAL, ItemStack.EMPTY);
+        respawned.setId(player.getId());
+        respawned.setItemSlot(EquipmentSlot.HEAD, hat);
+        Hats.tick(respawned, 100);
+        zombie.setTarget(respawned);
+        Hats.assertDamage(helper, hat, 1, "after a respawn");
+        helper.succeed();
     }
 
     /** @return player with a halo high above the ground of the Nether */
@@ -162,7 +171,7 @@ public final class HaloTests {
     public static void noProtectionInTheNether(GameTestHelper helper) {
         ItemStack hat = Hats.stack(Hats.HALO);
         var player = playerInTheNether(helper, nether(helper), hat);
-        Mob zombie = EntityTypes.ZOMBIE.create(nether(helper), EntitySpawnReason.COMMAND);
+        Mob zombie = EntityType.ZOMBIE.create(nether(helper), EntitySpawnReason.COMMAND);
         zombie.snapTo(player.position());
         zombie.setTarget(player);
         TestUtils.assertEquals(helper, zombie.getTarget(), player, "target in the nether");
@@ -192,7 +201,7 @@ public final class HaloTests {
 
     /** "Beware of the Nether": zombified piglins hate halos there. */
     public static void zombifiedPiglins(GameTestHelper helper) {
-        Mob piglin = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIFIED_PIGLIN, TestUtils.CENTER);
+        Mob piglin = helper.spawnWithNoFreeWill(EntityType.ZOMBIFIED_PIGLIN, TestUtils.CENTER);
         TargetingConditions conditions = haloGoal(piglin);
         helper.assertTrue(conditions != null, "zombified piglins do not look for halos");
         TestUtils.assertEquals(helper, haloGoal(zombie(helper)), null, "goal of other mobs");

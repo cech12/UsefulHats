@@ -70,6 +70,26 @@ public class UsefulHatsEventUtils {
         return newDuration[0];
     }
 
+    /**
+     * Should be called when the item in the head slot of an entity changes.
+     */
+    public static void onHeadEquipmentChange(LivingEntity entity, ItemStack from, ItemStack to) {
+        if (!isSameHat(from, to)) {
+            onUnequip(entity, from);
+            onEquip(entity, to);
+        }
+    }
+
+    /** A hat that only gets damaged or repaired is still the same hat. */
+    private static boolean isSameHat(ItemStack from, ItemStack to) {
+        if (from.isEmpty() || !from.is(to.getItem())) {
+            return false;
+        }
+        ItemStack fromWithNewDamage = from.copy();
+        fromWithNewDamage.setDamageValue(to.getDamageValue());
+        return ItemStack.isSameItemSameComponents(fromWithNewDamage, to);
+    }
+
     public static void onEquip(LivingEntity entity, ItemStack stack) {
         if (stack.getItem() instanceof IEquipmentChangeListener equipmentChangeListener) {
             equipmentChangeListener.onEquippedHatItem(entity, stack);

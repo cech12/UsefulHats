@@ -3,8 +3,6 @@ package de.cech12.usefulhats.gametest.tests;
 import de.cech12.usefulhats.Constants;
 import de.cech12.usefulhats.gametest.Config;
 import de.cech12.usefulhats.gametest.Hats;
-import de.cech12.usefulhats.gametest.KnownIssues;
-import de.cech12.usefulhats.gametest.Platforms;
 import de.cech12.usefulhats.gametest.TestUtils;
 import de.cech12.usefulhats.gametest.UsefulHatsGameTests;
 import de.cech12.usefulhats.item.EnderHelmetItem;
@@ -16,7 +14,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -25,7 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.List;
-import java.util.Set;
 
 /**
  * Ender helmet: ender pearls teleport to a stored position.
@@ -89,7 +86,7 @@ public final class EnderHelmetTests {
     }
 
     private static int pearls(GameTestHelper helper) {
-        return helper.getEntities(EntityTypes.ENDER_PEARL).size();
+        return helper.getEntities(EntityType.ENDER_PEARL).size();
     }
 
     public static void teleports(GameTestHelper helper) {
@@ -112,8 +109,8 @@ public final class EnderHelmetTests {
         var player = player(helper, GameType.SURVIVAL, helmet(helper));
         var result = TestUtils.use(helper, player);
         helper.assertTrue(isAtTarget(helper, player), "the player was not teleported");
-        KnownIssues.run(helper, "KI-8: teleporting with the ender helmet also uses the item in the other hand", Set.of(Platforms.FORGE, Platforms.NEOFORGE), () ->
-                helper.assertTrue(result.consumesAction(), "result of using the ender pearl is " + result));
+        helper.assertTrue(result.consumesAction(), "result of using the ender pearl is " + result);
+        helper.succeed();
     }
 
     public static void creativeMode(GameTestHelper helper) {
@@ -146,7 +143,7 @@ public final class EnderHelmetTests {
         player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.SNOWBALL, 5));
         TestUtils.use(helper, player);
         helper.assertFalse(isAtTarget(helper, player), "a snowball teleports the player");
-        TestUtils.assertEquals(helper, helper.getEntities(EntityTypes.SNOWBALL).size(), 1, "thrown snowballs");
+        TestUtils.assertEquals(helper, helper.getEntities(EntityType.SNOWBALL).size(), 1, "thrown snowballs");
         player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.ENDER_PEARL, 5));
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         player.setItemSlot(EquipmentSlot.OFFHAND, hat);
