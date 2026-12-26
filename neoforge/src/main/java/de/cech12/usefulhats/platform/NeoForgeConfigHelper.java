@@ -268,7 +268,7 @@ public class NeoForgeConfigHelper implements IConfigHelper {
                 .define("strawHatDamageEnabled", STRAW_HAT_DAMAGE_ENABLED_DEFAULT);
         STRAW_HAT_DURABILITY = builder
                 .comment(STRAW_HAT_DURABILITY_DESCRIPTION)
-                .defineInRange("strawHatDurability", STOCKING_CAP_DURABILITY_DEFAULT, STRAW_HAT_DURABILITY_MIN, STRAW_HAT_DURABILITY_MAX);
+                .defineInRange("strawHatDurability", STRAW_HAT_DURABILITY_DEFAULT, STRAW_HAT_DURABILITY_MIN, STRAW_HAT_DURABILITY_MAX);
         STRAW_HAT_SPEED_WITH_EFFICIENCY_0 = builder
                 .comment(STRAW_HAT_SPEED_WITH_EFFICIENCY_0_DESCRIPTION)
                 .defineInRange("strawHatSpeedWithEfficiency0", STRAW_HAT_SPEED_WITH_EFFICIENCY_0_DEFAULT, STRAW_HAT_SPEED_WITH_EFFICIENCY_0_MIN, STRAW_HAT_SPEED_WITH_EFFICIENCY_0_MAX);
