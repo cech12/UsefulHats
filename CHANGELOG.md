@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 ### Changed
-- updated to Minecraft 26.4.1 (Fabric 0.170.1+26.4.1, NeoForge 26.4.1.5-beta, Forge 68.0.2)
+- updated to Minecraft 26.4 and 26.4.1 (Fabric 0.169.4+26.4, NeoForge 26.4.0.34-beta, Forge 67.0.8)
 - updated Curios support (18.0.0-beta.2), older versions are not supported anymore (NeoForge)
 
 ### Fixed
