@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 - updated to Minecraft 26.4 and 26.4.1 (Fabric 0.169.4+26.4, NeoForge 26.4.0.34-beta, Forge 67.0.8)
 - updated Curios support (18.0.0-beta.2), older versions are not supported anymore (NeoForge)
 
+## [26.3-7.3.0.1] - 2026-12-26
+### Changed
+- updated Curios support (17.0.0-beta.3), older versions are not supported anymore (NeoForge)
+
 ### Fixed
 - the suggested Trinkets mod used the id of the old Trinkets instead of Trinkets Updated (Fabric/Quilt)
 - the mining hat could not be repaired with gold ingots #99
