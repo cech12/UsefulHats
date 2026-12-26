@@ -1,5 +1,6 @@
 package de.cech12.usefulhats;
 
+import de.cech12.usefulhats.platform.ForgeConfigHelper;
 import de.cech12.usefulhats.init.ModCreativeTabs;
 import de.cech12.usefulhats.init.ModItems;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
@@ -16,6 +17,7 @@ public class UsefulHatsForgeMod {
         ModItems.DATA_COMPONENTS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         //Configs
+        ForgeConfigHelper.registerConfig(context);
         CommonLoader.init();
     }
 

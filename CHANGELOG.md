@@ -5,7 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 ### Changed
-- updated Curios support (17.0.0-beta.3), older versions are not supported anymore (NeoForge)
+- updated to Minecraft 26.4.1 (Fabric 0.170.1+26.4.1, NeoForge 26.4.1.5-beta, Forge 68.0.2)
+- updated Curios support (18.0.0-beta.2), older versions are not supported anymore (NeoForge)
 
 ### Fixed
 - the suggested Trinkets mod used the id of the old Trinkets instead of Trinkets Updated (Fabric/Quilt)
