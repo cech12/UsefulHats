@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "usefulhats:meta/missing_service_fails",
+  "environment": "usefulhats:default",
+  "structure": "usefulhats:platform",
+  "max_ticks": 100
+}

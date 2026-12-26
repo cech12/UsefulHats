@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:all_of",
+  "definitions": [
+    {
+      "type": "usefulhats:config"
+    },
+    {
+      "type": "minecraft:time_of_day",
+      "time": 6000
+    }
+  ]
+}
