@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "usefulhats:food/bunny_ears_eat_boost_can_be_disabled",
+  "environment": "usefulhats:default",
+  "structure": "usefulhats:platform",
+  "max_ticks": 100
+}

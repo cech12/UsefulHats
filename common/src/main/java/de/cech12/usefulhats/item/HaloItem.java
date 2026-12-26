@@ -17,13 +17,13 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
 public class HaloItem extends AbstractHatItem implements IAttackTargetChanger, IMobEntityChanger, IEquipmentChangeListener {
 
-    private static final Map<LivingEntity, Integer> PREVIOUS_DAMAGE_TICK_OF_ENTITY = new HashMap<>();
+    private static final Map<LivingEntity, Integer> PREVIOUS_DAMAGE_TICK_OF_ENTITY = new WeakHashMap<>();
 
     public HaloItem(String name) {
         super(name, HatArmorMaterials.HALO, Services.CONFIG::getHaloDurability, Services.CONFIG::isHaloDamageEnabled);
@@ -59,10 +59,15 @@ public class HaloItem extends AbstractHatItem implements IAttackTargetChanger, I
         if (this.enabledDamageConfig.get()) {
             //damage stack each second
             Integer previousDamageTick = PREVIOUS_DAMAGE_TICK_OF_ENTITY.get(target);
-            if (previousDamageTick == null || previousDamageTick + 20 <= target.tickCount) {
+            //a respawned player has the same id, but its tick count starts at 0
+            if (previousDamageTick == null || previousDamageTick > target.tickCount || previousDamageTick + 20 <= target.tickCount) {
                 this.damageHatItemByOne(stack, target);
                 PREVIOUS_DAMAGE_TICK_OF_ENTITY.put(target, target.tickCount);
             }
+        }
+        //mobs that were too far away when the halo was equipped still have their target
+        if (entity instanceof Mob mob && mob.getTarget() == target) {
+            mob.setTarget(null);
         }
         return true;
     }
