@@ -1,3 +1,5 @@
 # Known harmless lines of the server log that the server start test ignores, in addition to the built-in ones of
 # scripts/server-starttest.sh in cech12/MinecraftModActions (Netty kqueue probing, LAN advertising in containers).
 # One extended regex per line. Keep the patterns as specific as possible and add the reason.
+# Trinkets Updated 4.0.0-beta.2: a mixin for a client class is also listed for servers, the mixin is skipped there
+Error loading class: net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen
